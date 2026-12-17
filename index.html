@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un giorno-luce da casa</title>
+<meta name="claude:search" content="Pagina narrativa in italiano sulla sonda Voyager 1 e sulla solitudine di un oggetto umano che vaga nello spazio profondo. Unisce dati e riflessione: un contatore live della distanza dalla Terra e del ritardo del segnale, una linea del tempo in scala logaritmica fino a un miliardo di anni, l'energia che cala, il Disco d'oro. Stile notturno ispirato alla foto Pale Blue Dot, con raggi di luce calda e un puntino azzurro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08090d;--bg2:#0f1117;--ink:#ece6dc;--dim:#a49d93;--ray:#c4937a;--dot:#94c8ff;--line:#262a33}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,92px);letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:.4em}
+h2 em,h1 em{color:var(--ray)}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--dot)}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--dim)}
+
+/* hero */
+#hero{position:relative;min-height:min(100svh,920px);display:grid;align-content:end;overflow:hidden;padding-top:120px}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+#hero p.lead{font-size:clamp(18px,1.6vw,21px);color:#d8d1c6;margin-top:22px}
+.live{border-top:1px solid var(--ray);padding-top:18px}
+.live .k{font-size:14px;color:var(--dim)}
+.live .v{font-size:clamp(26px,3.2vw,40px);line-height:1.15;margin:2px 0 16px;color:var(--ink)}
+.live .v small{font-size:.5em;color:var(--dim)}
+.live .v.acc{color:var(--dot)}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero{min-height:auto;padding-top:46vh}}
+
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--bg2)}
+
+/* timeline */
+.tl{display:grid;gap:4px;margin-top:8px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row .y{font-size:14px;color:var(--dim)}
+.row .bar{height:6px;background:linear-gradient(90deg,#3a3f4a,var(--ray));border-radius:3px;position:relative}
+.row .bar::after{content:"";position:absolute;right:-4px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--ray)}
+.row.now .bar{background:linear-gradient(90deg,#3a3f4a,var(--dot))}.row.now .bar::after{background:var(--dot);box-shadow:0 0 0 6px rgba(148,200,255,.18)}
+.row.fut .bar{background:repeating-linear-gradient(90deg,#3a3f4a 0 6px,transparent 6px 11px)}
+.row.fut .bar::after{background:transparent;border:2px solid var(--ray)}
+.row .t{grid-column:2;font-size:15.5px;margin-top:6px}
+.row .t b{font-weight:600}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(20px,3vw,40px);margin:28px 0 36px}
+.fig .big{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(48px,6vw,76px);line-height:1;color:var(--ink)}
+.fig .big.acc{color:var(--dot)}
+.fig p{font-size:15.5px;color:var(--dim);margin-top:8px}
+.pw{display:grid;gap:12px;margin:10px 0 28px}
+.pw div{display:grid;grid-template-columns:7em minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.pw i{display:block;height:22px;background:var(--ray);border-radius:2px}
+.pw div:last-child i{background:linear-gradient(90deg,var(--ray),#7a5a4a)}
+.dots{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}
+.dots span{width:22px;height:22px;border-radius:50%;border:1.5px solid #4a4f5a}
+.dots span.on{background:var(--dot);border-color:var(--dot);box-shadow:0 0 14px rgba(148,200,255,.5)}
+
+/* story */
+.steps{display:grid;gap:0;border-left:1px solid var(--line);margin-left:6px}
+.steps div{padding:0 0 22px 22px;position:relative}
+.steps div::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--ray)}
+.steps div:last-child::before{background:var(--dot);border-color:var(--dot)}
+.steps b{display:block;font-weight:500;color:var(--ray);font-size:15px}
+
+/* record */
+#disc{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:0 auto}
+
+/* closing */
+#end{text-align:left}
+blockquote{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(28px,3.6vw,46px);line-height:1.15;margin:0 0 28px;max-width:26ch}
+blockquote em{color:var(--dot);font-style:italic}
+cite{display:block;font-size:15px;color:var(--dim);font-style:normal;margin-bottom:56px}
+footer{border-top:1px solid var(--line);padding-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.glow{animation:pulse 4.5s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<header id="hero">
+<svg id="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="g0" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08090d"/><stop offset="1" stop-color="#121018"/></linearGradient>
+<linearGradient id="r1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4937a" stop-opacity="0"/><stop offset=".5" stop-color="#c4937a" stop-opacity=".38"/><stop offset="1" stop-color="#c4937a" stop-opacity="0"/></linearGradient>
+<linearGradient id="r2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b49a" stop-opacity="0"/><stop offset=".5" stop-color="#d9b49a" stop-opacity=".22"/><stop offset="1" stop-color="#d9b49a" stop-opacity="0"/></linearGradient>
+<linearGradient id="r3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6a8f" stop-opacity="0"/><stop offset=".5" stop-color="#8a6a8f" stop-opacity=".2"/><stop offset="1" stop-color="#8a6a8f" stop-opacity="0"/></linearGradient>
+<radialGradient id="dg"><stop offset="0" stop-color="#94c8ff" stop-opacity=".9"/><stop offset="1" stop-color="#94c8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#08090d" stop-opacity="0"/><stop offset="1" stop-color="#08090d" stop-opacity=".95"/></linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#g0)"/>
+<g transform="rotate(-8 600 400)">
+<rect x="560" y="-200" width="150" height="1300" fill="url(#r3)"/>
+<rect x="690" y="-200" width="240" height="1300" fill="url(#r1)"/>
+<rect x="880" y="-200" width="90" height="1300" fill="url(#r2)"/>
+<rect x="1010" y="-200" width="60" height="1300" fill="url(#r2)"/>
+</g>
+<g id="stars" fill="#ece6dc"></g>
+<circle cx="760" cy="300" r="26" fill="url(#dg)" class="glow"/>
+<circle cx="760" cy="300" r="3.4" fill="#b7dcff"/>
+<path d="M750 294 L690 252 H560" fill="none" stroke="#ece6dc" stroke-opacity=".55" stroke-width="1"/>
+<text x="680" y="242" text-anchor="end" fill="#ece6dc" font-family="IBM Plex Sans, sans-serif" font-size="17">La Terra</text>
+<text x="680" y="270" text-anchor="end" fill="#a49d93" font-family="IBM Plex Sans, sans-serif" font-size="14">0,12 pixel · 14 febbraio 1990</text>
+<rect width="1200" height="800" fill="url(#fade)"/>
+</svg>
+<div class="wrap band" style="padding-bottom:clamp(36px,5vw,72px)">
+<div>
+<h1>Un giorno-luce<br><em>da casa</em></h1>
+<p class="lead">Voyager 1 è un oggetto inanimato che non sente niente. Eppure, guardandola andare via, la chiamiamo sola. Questa pagina parla di questo: di una macchina che porta qualcosa di noi dove noi non possiamo andare.</p>
+</div>
+<div class="live" aria-live="off">
+<div class="k">Distanza dalla Terra, adesso</div>
+<div class="v num" id="km">—</div>
+<div class="k">Il segnale che arriva ora è partito da Voyager</div>
+<div class="v num acc" id="lt">—</div>
+<div class="k" id="dep">&nbsp;</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="nowhere">
+<div class="wrap two">
+<div>
+<h2>Non va da <em>nessuna parte</em></h2>
+<p>La sua solitudine vera non è la distanza, è che non ha una meta. Una nave ha un porto e un esploratore ha un ritorno. Voyager non ha motori accesi e non ne ha bisogno: va avanti per inerzia, per sempre.</p>
+<p>Nella sua vita futura sarà sempre "in mezzo", mai "arrivata". L'incontro più ravvicinato che le capiterà è con una stella, Gliese 445, a 1,6 anni luce di distanza, fra circa quarantamila anni.</p>
+<p class="note">Le barre misurano il tempo dal lancio su scala logaritmica: ogni tacca vale dieci volte la precedente. Le date future sono stime.</p>
+</div>
+<div class="tl" id="tl"></div>
+</div>
+</section>
+
+<section class="band alt" id="voice">
+<div class="wrap">
+<h2>Una voce di <em>venti watt</em>, che si spegne</h2>
+<div class="figs">
+<div class="fig"><div class="big">20 W</div><p>La potenza del trasmettitore, quanta ne serve per la lampadina di un frigorifero.</p></div>
+<div class="fig"><div class="big acc">10<sup>−18</sup> W</div><p>Circa quanto ne arriva sulla Terra: un miliardesimo di miliardesimo di watt, raccolto da antenne di 70 metri.</p></div>
+<div class="fig"><div class="big">~69 KB</div><p>La memoria di tutti i suoi computer di bordo messi insieme. Un'email con allegato è più pesante.</p></div>
+</div>
+<div class="two">
+<div>
+<p>L'energia viene dal decadimento del plutonio, e cala di circa 4 watt all'anno. Per tenerla in vita la NASA spegne un pezzo alla volta: prima le telecamere, poi i riscaldatori, poi gli strumenti scientifici.</p>
+<p>La fine non sarà uno schianto ma il silenzio. Nei primi anni Trenta non ci sarà più energia per trasmettere. Il giorno dopo l'ultimo segnale Voyager sarà esattamente dov'era il giorno prima. Smetteremo di sentirla, non di averla mandata.</p>
+</div>
+<div>
+<div class="pw">
+<div><span>Al lancio, 1977</span><i style="width:100%"></i><span class="num">~470 W</span></div>
+<div><span>Oggi</span><i style="width:46%"></i><span class="num">~220 W</span></div>
+</div>
+<div class="note">Strumenti scientifici: 10 al lancio, ancora accesi nel 2025</div>
+<div class="dots" aria-label="3 strumenti accesi su 10"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p class="note">Valori approssimati. Ogni anno la NASA valuta quale strumento spegnere ancora.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="vigil">
+<div class="wrap two">
+<div>
+<h2>Non è mai stata <em>così poco sola</em></h2>
+<p>Da fuori sembra un oggetto abbandonato. In realtà ogni giorno un piccolo gruppo di persone ascolta la sua voce debolissima, come si veglia qualcuno. Alcuni di loro lavorano al progetto dagli anni Settanta.</p>
+<p>Quando nel 2023 Voyager 1 cominciò a dire cose senza senso, non la lasciarono andare: riaprirono i manuali di carta scritti mezzo secolo fa.</p>
+</div>
+<div class="steps">
+<div><b>Novembre 2023</b>Voyager 1 manda dati incomprensibili. La sonda è viva ma non si capisce cosa dice.</div>
+<div><b>Inverno 2024</b>Gli ingegneri trovano il guasto: un chip di memoria del computer che impacchetta i dati.</div>
+<div><b>Aprile 2024</b>Spostano il codice in un'altra zona della memoria, con comandi che impiegano quasi un giorno per arrivare e altrettanto per tornare.</div>
+<div><b>Giugno 2024</b>Tutti gli strumenti tornano a mandare dati scientifici.</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="record">
+<div class="wrap two">
+<svg id="disc" viewBox="0 0 400 400" role="img" aria-label="Il Disco d'oro">
+<defs><radialGradient id="au" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#e8c98e"/><stop offset=".55" stop-color="#b8904f"/><stop offset="1" stop-color="#6f5326"/></radialGradient></defs>
+<ellipse cx="208" cy="384" rx="150" ry="10" fill="#000" opacity=".45"/>
+<circle cx="200" cy="196" r="180" fill="url(#au)"/>
+<g id="grooves" fill="none" stroke="#5c431c" stroke-opacity=".35"></g>
+<circle cx="200" cy="196" r="58" fill="#c9a466" stroke="#7a5a2a" stroke-opacity=".5"/>
+<circle cx="200" cy="196" r="6" fill="#0f1117"/>
+<path d="M90 90 A160 160 0 0 1 250 40" stroke="#fff4dc" stroke-opacity=".45" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
+<div>
+<h2>Porta un <em>pensiero d'amore</em></h2>
+<p>Su ognuna delle due sonde c'è un disco di rame placcato d'oro: 115 immagini, suoni della Terra, 90 minuti di musica e saluti in 55 lingue. Sulla copertina sono incise le istruzioni per suonarlo.</p>
+<p>C'è anche un'ora di onde cerebrali di Ann Druyan, registrate mentre pensava, tra le altre cose, a cosa vuol dire innamorarsi. Lei e Carl Sagan si innamorarono proprio mentre preparavano il disco.</p>
+<p>Il disco è progettato per durare circa un miliardo di anni. Molto probabilmente durerà più di qualsiasi città che abbiamo costruito.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="end">
+<div class="wrap">
+<blockquote>«Guardate ancora quel puntino. È qui. È casa. <em>Siamo noi.</em>»</blockquote>
+<cite>Carl Sagan, <i>Pale Blue Dot</i>, 1994</cite>
+<h2>La solitudine è <em>nostra</em></h2>
+<p>La solitudine ha bisogno di qualcuno che la guardi. Quando l'ultima antenna smetterà di ascoltare e nessuno ricorderà più dove sia, non resterà niente di solitario: solo metallo che viaggia al buio.</p>
+<p>Per questo Voyager è un gesto più che un oggetto. Abbiamo mandato qualcosa sapendo che non tornerà, che non arriverà da nessuna parte e che probabilmente nessuno lo troverà. È un modo di dire "eravamo qui". La poesia dura finché qualcuno ci pensa: siamo noi a farle compagnia, non il contrario.</p>
+<footer class="note">
+<p>La distanza live è una stima calcolata da questa pagina: posizione di Voyager 1 a circa 3,57 UA all'anno dal Sole, più la posizione della Terra sulla sua orbita. Può scostarsi di qualche decimo di UA dal valore ufficiale. Per i dati esatti: <a href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/">NASA, Where are Voyager 1 and 2 now</a>. Potenza, memoria e segnale sono valori arrotondati tratti dalle schede di missione NASA/JPL.</p>
+</footer>
+</div>
+</section>
+
+<script>
+{
+const AU=149597870.7, C=299792.458, LD=C*86400/AU;
+const T0=Date.UTC(2024,5,1), R0=163.5, V=3.57, LON=256*Math.PI/180, LAT=35*Math.PI/180;
+const it=new Intl.NumberFormat('it-IT',{maximumFractionDigits:0});
+const $=id=>document.getElementById(id);
+function dist(t){
+  const yr=(t-T0)/(365.25*864e5), r=R0+V*yr;
+  const d=(t-Date.UTC(2000,0,1,12))/864e5;
+  const L=(100.46+0.985647*d)*Math.PI/180;
+  return r-Math.cos(LAT)*Math.cos(L-LON);
+}
+function tick(){
+  const now=Date.now(), au=dist(now), km=au*AU, s=km/C;
+  const h=Math.floor(s/3600), m=Math.floor(s%3600/60), sec=Math.floor(s%60);
+  $('km').innerHTML=it.format(km)+' <small>km</small>';
+  $('lt').innerHTML=h+' h '+String(m).padStart(2,'0')+' min '+String(sec).padStart(2,'0')+' <small>s fa</small>';
+  const dep=new Date(now-s*1000);
+  $('dep').textContent='cioè '+dep.toLocaleString('it-IT',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' · '+(au/LD).toLocaleString('it-IT',{maximumFractionDigits:3})+' giorni-luce';
+}
+tick(); setInterval(tick,1000);
+
+const st=$('stars'); let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+st.innerHTML=Array.from({length:140},()=>`<circle cx="${(rnd()*1200).toFixed(1)}" cy="${(rnd()*800).toFixed(1)}" r="${(rnd()*1.1+.2).toFixed(2)}" opacity="${(rnd()*.55+.1).toFixed(2)}"/>`).join('');
+
+const gr=$('grooves'); gr.innerHTML=Array.from({length:28},(_,i)=>`<circle cx="200" cy="196" r="${64+i*4}"/>`).join('');
+
+const ev=[
+ ['1977','0','Partenza da Cape Canaveral, il 5 settembre.',''],
+ ['1979','2','Passaggio vicino a Giove.',''],
+ ['1980','3','Saturno e la luna Titano. Poi la traiettoria la porta fuori dal piano dei pianeti, per sempre.',''],
+ ['1990','13','<b>Pale Blue Dot</b>: si gira e fotografa la Terra da 6 miliardi di km. Poco dopo le telecamere vengono spente: è l\'ultimo sguardo verso casa.',''],
+ ['2012','35','Supera l\'eliopausa ed entra nello spazio interstellare.',''],
+ ['2024','47','Riparata a distanza dopo mesi di dati incomprensibili.',''],
+ ['2026','49','<b>Un giorno-luce dalla Terra</b>: un comando inviato oggi arriva domani.','now'],
+ ['anni 2030','55','Probabile ultimo segnale: non ci sarà più energia per trasmettere.','fut'],
+ ['tra ~300 anni','300','Entra nella Nube di Oort, il guscio di comete ai confini del Sistema Solare.','fut'],
+ ['tra ~40.000 anni','40000','Passa a 1,6 anni luce dalla stella Gliese 445.','fut'],
+ ['tra ~1 miliardo di anni','1e9','Il Disco d\'oro potrebbe essere ancora leggibile.','fut']
+];
+const max=Math.log10(1e9+1);
+$('tl').innerHTML=ev.map(([y,t,txt,c])=>{const w=Math.max(1.5,Math.log10(+t+1)/max*100);return `<div class="row ${c}"><span class="y">${y}</span><div class="bar" style="width:calc(${w}% - 8px)"></div><div class="t">${txt}</div></div>`}).join('');
+}
+</script>
+</body>
+</html>
